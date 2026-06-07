@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hollywood Nails & Spa Aberdeen | Professional Nail Care</title>
+  <meta name="description" content="Hollywood Nails & Spa Aberdeen — professional acrylic, gel, ombre, manicure and pedicure services on George Street. Walk-ins welcome. Call 07311 858888." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;0,6..96,900;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================
+       CSS CUSTOM PROPERTIES
+    ============================ */
+    :root {
+      --noir: #0d0b0b;
+      --champagne: #f5e6c8;
+      --rose-gold: #c9957a;
+      --blush: #f0d9d0;
+      --warm-white: #faf7f4;
+      --deep-plum: #2d1b2e;
+      --gold-foil: #d4a843;
+      --text-dark: #1a1616;
+      --text-muted: #7a6e6b;
+      --glass: rgba(255,255,255,0.08);
+      --spotlight-size: 65%;
+    }
+
+    /* ============================
+       RESET & BASE
+    ============================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      color: var(--text-dark);
+      background: var(--warm-white);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    img { display: block; max-width: 100%; }
+
+    .gold-text {
+      background: linear-gradient(90deg, #d4a843 0%, #f5e6c8 45%, #c9957a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-rule {
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--rose-gold);
+      margin: 0 auto 1.5rem;
+    }
+
+    /* ============================
+       NAVIGATION
+    ============================ */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.25rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease, padding 0.3s ease;
+    }
+
+    #nav.scrolled {
+      background: rgba(13, 11, 11, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 0.9rem 2.5rem;
+    }
+
+    .nav-brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      gap: 0.2rem;
+    }
+
+    .nav-brand-main {
+      font-family: 'Bodoni Moda', serif;
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: var(--champagne);
+      letter-spacing: 0.08em;
+    }
+
+    .nav-brand-sub {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      color: var(--rose-gold);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245, 230, 200, 0.75);
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--rose-gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover { color: var(--champagne); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .chip-walkin {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      border: 1px solid var(--rose-gold);
+      border-radius: 50px;
+      padding: 0.35rem 0.85rem;
+      white-space: nowrap;
+    }
+
+    .btn-book-nav {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--gold-foil);
+      color: var(--noir);
+      border: none;
+      border-radius: 50px;
+      padding: 0.5rem 1.25rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-book-nav:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 18px rgba(212,168,67,0.4);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--champagne);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile overlay nav */
+    #mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--noir);
+      z-index: 999;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    #mobile-nav.open { display: flex; }
+
+    .mobile-nav-links {
+      list-style: none;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+    }
+
+    .mobile-nav-links a {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 2.4rem;
+      color: var(--champagne);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: color 0.3s;
+    }
+
+    .mobile-nav-links a:hover { color: var(--rose-gold); }
+
+    .mobile-nav-phone {
+      font-family: 'Jost', sans-serif;
+      font-size: 1.3rem;
+      color: var(--gold-foil);
+      letter-spacing: 0.06em;
+    }
+
+    /* ============================
+       HERO
+    ============================ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      background: var(--noir);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-spotlight {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse var(--spotlight-size) 70% at 48% 40%,
+        rgba(212, 168, 67, 0.18) 0%,
+        rgba(201, 149, 122, 0.1) 30%,
+        rgba(245, 230, 200, 0.04) 55%,
+        transparent 75%
+      );
+      animation: spotlight-breathe 5s ease-in-out infinite;
+    }
+
+    @keyframes spotlight-breathe {
+      0%, 100% { opacity: 0.8; --spotlight-size: 62%; }
+      50% { opacity: 1; --spotlight-size: 68%; }
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: absolute;
+      font-size: 0.9rem;
+      color: var(--champagne);
+      pointer-events: none;
+      opacity: 0;
+      animation: sparkle-drift var(--dur, 3s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    .sparkle:nth-child(1) { top: 18%; left: 12%; --dur: 3.2s; --delay: 0s; font-size: 0.7rem; color: var(--gold-foil); }
+    .sparkle:nth-child(2) { top: 28%; right: 14%; --dur: 2.8s; --delay: 0.6s; font-size: 1.1rem; }
+    .sparkle:nth-child(3) { top: 62%; left: 8%; --dur: 3.8s; --delay: 1.2s; font-size: 0.6rem; color: var(--rose-gold); }
+    .sparkle:nth-child(4) { top: 72%; right: 10%; --dur: 2.5s; --delay: 0.3s; font-size: 1rem; color: var(--gold-foil); }
+    .sparkle:nth-child(5) { top: 45%; left: 22%; --dur: 4s; --delay: 1.7s; font-size: 0.5rem; }
+    .sparkle:nth-child(6) { top: 38%; right: 24%; --dur: 3.1s; --delay: 0.9s; font-size: 0.8rem; color: var(--rose-gold); }
+
+    @keyframes sparkle-drift {
+      0%   { opacity: 0; transform: translateY(0px) scale(0.8); }
+      30%  { opacity: 0.85; }
+      50%  { opacity: 1; transform: translateY(-4px) scale(1); }
+      70%  { opacity: 0.7; }
+      100% { opacity: 0; transform: translateY(-6px) scale(0.7); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      max-width: 860px;
+    }
+
+    .hero-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: rgba(245, 230, 200, 0.7);
+      letter-spacing: 0.08em;
+      animation: fade-up 0.9s ease 0.3s both;
+    }
+
+    .hero-title {
+      font-family: 'Bodoni Moda', serif;
+      font-weight: 900;
+      font-size: clamp(3rem, 9vw, 7.5rem);
+      color: var(--champagne);
+      line-height: 1;
+      letter-spacing: -0.01em;
+      margin: 0.5rem 0 0.4rem;
+      animation: fade-up 0.9s ease 0.55s both;
+    }
+
+    .hero-title span { display: block; }
+    .hero-title .title-spa {
+      font-size: clamp(1.8rem, 5vw, 4.2rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--rose-gold);
+    }
+
+    .hero-services {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: clamp(0.8rem, 1.6vw, 1.05rem);
+      color: rgba(245, 230, 200, 0.6);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin: 1.2rem 0 2rem;
+      animation: fade-up 0.9s ease 0.75s both;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fade-up 0.9s ease 0.95s both;
+    }
+
+    .btn-primary {
+      font-family: 'Jost', sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--gold-foil);
+      color: var(--noir);
+      border: none;
+      border-radius: 50px;
+      padding: 0.9rem 2.2rem;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(212,168,67,0.45);
+    }
+
+    .btn-outline {
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--champagne);
+      border: 1px solid rgba(245, 230, 200, 0.45);
+      border-radius: 50px;
+      padding: 0.9rem 2.2rem;
+      cursor: pointer;
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(245, 230, 200, 0.08);
+      border-color: var(--champagne);
+    }
+
+    .hero-trust {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2.2rem;
+      animation: fade-up 0.9s ease 1.15s both;
+    }
+
+    .trust-chip {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: rgba(245, 230, 200, 0.65);
+      border: 1px solid rgba(245, 230, 200, 0.18);
+      border-radius: 50px;
+      padding: 0.4rem 1rem;
+      white-space: nowrap;
+    }
+
+    .trust-chip.highlight {
+      color: var(--gold-foil);
+      border-color: rgba(212, 168, 67, 0.4);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      animation: fade-up 1s ease 1.4s both;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, transparent, var(--rose-gold), transparent);
+      animation: scroll-pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes scroll-pulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.7); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================
+       SECTION SHARED STYLES
+    ============================ */
+    section { padding: 7rem 2.5rem; }
+
+    .section-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--rose-gold);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Bodoni Moda', serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      line-height: 1.05;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ============================
+       SERVICES
+    ============================ */
+    #services {
+      background: var(--warm-white);
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .services-header .section-title {
+      color: var(--text-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .services-header .section-eyebrow { color: var(--rose-gold); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 1.4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid transparent;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--rose-gold);
+      box-shadow: 0 16px 40px rgba(201, 149, 122, 0.18);
+    }
+
+    .service-card.large { grid-column: span 1; }
+    .service-card:nth-child(1),
+    .service-card:nth-child(2) {
+      grid-column: span 1;
+    }
+
+    /* Responsive: first two larger */
+    @media (min-width: 769px) {
+      .service-card:nth-child(1) { grid-column: 1 / 3; }
+      .service-card:nth-child(2) { grid-column: 3 / 4; grid-row: 1 / 3; }
+      .service-card:nth-child(3),
+      .service-card:nth-child(4),
+      .service-card:nth-child(5),
+      .service-card:nth-child(6) { grid-column: span 1; }
+      .service-card:nth-child(3),
+      .service-card:nth-child(4) { grid-row: 2; }
+    }
+
+    .card-art {
+      height: 200px;
+    }
+
+    .service-card:nth-child(1) .card-art { height: 220px; }
+    .service-card:nth-child(2) .card-art { height: 100%; min-height: 430px; }
+
+    .art-acrylic {
+      background: linear-gradient(135deg,
+        #f5e6c8 0%,
+        #e8c9a8 25%,
+        #c9957a 55%,
+        #f0d9d0 80%,
+        #f5e6c8 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .art-acrylic::after {
+      content: '';
+      position: absolute;
+      top: -20%; left: -20%;
+      width: 60%; height: 60%;
+      background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+      animation: shimmer-drift 4s ease-in-out infinite;
+    }
+
+    .art-gel {
+      background: linear-gradient(135deg,
+        #1a0f2e 0%,
+        #2d1b4e 30%,
+        #1e2a4a 55%,
+        #0f1e3d 80%,
+        #2d1b2e 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .art-gel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(120, 80, 200, 0.3) 0%, transparent 70%);
+    }
+
+    .art-gel::after {
+      content: '';
+      position: absolute;
+      bottom: 10%; right: 10%;
+      width: 40%; height: 40%;
+      background: radial-gradient(circle, rgba(180, 120, 255, 0.2) 0%, transparent 70%);
+    }
+
+    .art-ombre {
+      background: linear-gradient(to bottom,
+        #ffffff 0%,
+        #f8eae5 30%,
+        #f0d9d0 60%,
+        #e8b8a8 85%,
+        #d4908a 100%);
+    }
+
+    .art-nailart {
+      background: linear-gradient(135deg,
+        #1a1616 0%,
+        #2d1b2e 25%,
+        #1a1616 50%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .art-nailart::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(45deg, rgba(212,168,67,0.08) 0px, rgba(212,168,67,0.08) 1px, transparent 1px, transparent 14px),
+        repeating-linear-gradient(-45deg, rgba(201,149,122,0.06) 0px, rgba(201,149,122,0.06) 1px, transparent 1px, transparent 14px);
+    }
+
+    .art-nailart::after {
+      content: '';
+      position: absolute;
+      top: 20%; left: 25%;
+      width: 50%; height: 50%;
+      background: radial-gradient(circle, rgba(212,168,67,0.25) 0%, transparent 65%);
+    }
+
+    .art-manicure {
+      background: linear-gradient(150deg,
+        #faf7f4 0%,
+        #f5ede8 40%,
+        #f0d9d0 70%,
+        #e8c8bd 100%);
+    }
+
+    .art-pedicure {
+      background: linear-gradient(120deg,
+        #e8d5b0 0%,
+        #f0d9d0 35%,
+        #e8c4b0 65%,
+        #d4a892 100%);
+    }
+
+    @keyframes shimmer-drift {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(10%, 8%); }
+    }
+
+    .card-body {
+      background: var(--warm-white);
+      padding: 1.4rem 1.6rem 1.5rem;
+    }
+
+    .card-name {
+      font-family: 'Bodoni Moda', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text-dark);
+      margin-bottom: 0.45rem;
+    }
+
+    .card-desc {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.83rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid rgba(201, 149, 122, 0.2);
+    }
+
+    .card-price {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--rose-gold);
+      letter-spacing: 0.04em;
+    }
+
+    .card-link {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .card-link:hover { color: var(--rose-gold); }
+
+    /* ============================
+       GALLERY
+    ============================ */
+    #gallery {
+      background: var(--noir);
+      padding-bottom: 5rem;
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .gallery-header .section-title {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      margin-bottom: 0.7rem;
+    }
+
+    .gallery-header .section-eyebrow {
+      color: rgba(245, 230, 200, 0.6);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 200px 180px 200px;
+      gap: 0.8rem;
+      max-width: 1100px;
+      margin: 0 auto 3rem;
+    }
+
+    .gallery-cell {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .gallery-cell:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 2; }
+    .gallery-cell:nth-child(2) { grid-column: 3 / 4; grid-row: 1 / 2; }
+    .gallery-cell:nth-child(3) { grid-column: 4 / 5; grid-row: 1 / 3; }
+    .gallery-cell:nth-child(4) { grid-column: 1 / 2; grid-row: 2 / 4; }
+    .gallery-cell:nth-child(5) { grid-column: 2 / 3; grid-row: 2 / 3; }
+    .gallery-cell:nth-child(6) { grid-column: 3 / 4; grid-row: 2 / 3; }
+    .gallery-cell:nth-child(7) { grid-column: 2 / 4; grid-row: 3 / 4; }
+    .gallery-cell:nth-child(8) { grid-column: 4 / 5; grid-row: 3 / 4; }
+
+    /* Gallery art gradients */
+    .g-sage {
+      background: linear-gradient(145deg, #6b9e7f 0%, #4a7a5e 30%, #7ab085 60%, #9ec4a8 100%);
+    }
+    .g-chrome {
+      background: linear-gradient(135deg, #0d1b35 0%, #1a2e4a 40%, #2a3d5e 60%, #1e3050 100%);
+      position: relative;
+    }
+    .g-chrome::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(180,200,255,0.15) 0%, transparent 50%, rgba(180,200,255,0.08) 100%);
+    }
+    .g-boomer {
+      background: linear-gradient(to bottom, #fdf8f5 0%, #f5e8e0 40%, #e8c8bc 70%, #d4a898 100%);
+    }
+    .g-plum {
+      background: linear-gradient(160deg, #2d1b2e 0%, #4a1b3a 35%, #3d1530 60%, #6b2550 100%);
+    }
+    .g-gold {
+      background: linear-gradient(135deg, #d4a843 0%, #c49030 30%, #e8c060 55%, #b8882a 80%, #d4a843 100%);
+    }
+    .g-marble {
+      background: linear-gradient(110deg, #f8f5f2 0%, #ede8e3 25%, #f5f0ec 50%);
+      position: relative;
+    }
+    .g-marble::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(75deg, transparent 40%, rgba(180,170,160,0.15) 41%, rgba(180,170,160,0.1) 43%, transparent 44%),
+        linear-gradient(155deg, transparent 30%, rgba(160,150,140,0.1) 31%, transparent 33%);
+    }
+    .g-ocean {
+      background: linear-gradient(135deg, #0d3d4f 0%, #1a5a6e 30%, #2a7a8e 55%, #1e6070 80%, #0d4a5e 100%);
+    }
+    .g-rosegold-shimmer {
+      background: linear-gradient(135deg, #c9957a 0%, #e8b090 30%, #d4a088 55%, #b87860 80%, #c9957a 100%);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(13, 11, 11, 0.72);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.2rem 1.1rem;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .gallery-cell:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-style-name {
+      font-family: 'Bodoni Moda', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--champagne);
+      margin-bottom: 0.4rem;
+      transform: translateY(6px);
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-cell:hover .gallery-style-name { transform: none; }
+
+    .gallery-walkin-badge {
+      display: inline-block;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-foil);
+      border: 1px solid rgba(212, 168, 67, 0.5);
+      border-radius: 50px;
+      padding: 0.2rem 0.6rem;
+      width: fit-content;
+    }
+
+    .gallery-cta {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .gallery-cta a {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      border-bottom: 1px solid rgba(201, 149, 122, 0.4);
+      padding-bottom: 2px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+
+    .gallery-cta a:hover { color: var(--champagne); border-color: var(--champagne); }
+
+    /* ============================
+       BOOKING STRIP
+    ============================ */
+    #booking {
+      background: var(--deep-plum);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #booking::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(245, 230, 200, 0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .booking-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      max-width: 1060px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .booking-divider {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: rgba(201, 149, 122, 0.2);
+      transform: translateX(-50%);
+    }
+
+    .booking-walkin-heading {
+      font-family: 'Bodoni Moda', serif;
+      font-weight: 900;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      color: var(--champagne);
+      line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+
+    .booking-subtext {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: rgba(245, 230, 200, 0.65);
+      margin-bottom: 2rem;
+    }
+
+    .hours-grid {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 280px;
+      margin-bottom: 1.8rem;
+    }
+
+    .hours-grid td {
+      padding: 0.55rem 0;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.85rem;
+      color: rgba(245, 230, 200, 0.75);
+      border-bottom: 1px solid rgba(201, 149, 122, 0.12);
+    }
+
+    .hours-grid td:first-child { color: var(--rose-gold); font-weight: 500; width: 55%; }
+    .hours-grid tr:last-child td { border-bottom: none; }
+
+    .booking-address {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.85rem;
+      color: rgba(245, 230, 200, 0.6);
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.04em;
+    }
+
+    .link-directions {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-foil);
+      transition: opacity 0.3s;
+    }
+
+    .link-directions:hover { opacity: 0.75; }
+
+    .booking-reserve-heading {
+      font-family: 'Bodoni Moda', serif;
+      font-weight: 700;
+      font-size: 1.7rem;
+      color: var(--champagne);
+      margin-bottom: 1.6rem;
+    }
+
+    .booking-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .form-field label {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245, 230, 200, 0.5);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(201, 149, 122, 0.22);
+      border-radius: 4px;
+      padding: 0.75rem 1rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.88rem;
+      color: var(--champagne);
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--rose-gold);
+    }
+
+    .form-field select option { background: var(--deep-plum); color: var(--champagne); }
+
+    .btn-send {
+      align-self: flex-start;
+      margin-top: 0.4rem;
+      font-family: 'Jost', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--gold-foil);
+      color: var(--noir);
+      border: none;
+      border-radius: 50px;
+      padding: 0.85rem 2rem;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .btn-send:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(212, 168, 67, 0.35);
+    }
+
+    .whatsapp-shortcut {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .whatsapp-shortcut a {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.84rem;
+      color: rgba(245, 230, 200, 0.65);
+      transition: color 0.3s;
+    }
+
+    .whatsapp-shortcut a:hover { color: #4ade80; }
+
+    .whatsapp-icon { flex-shrink: 0; animation: wa-pulse 2.5s ease-in-out infinite; }
+
+    @keyframes wa-pulse {
+      0%, 100% { filter: drop-shadow(0 0 0px rgba(74, 222, 128, 0)); }
+      50% { filter: drop-shadow(0 0 6px rgba(74, 222, 128, 0.5)); }
+    }
+
+    /* ============================
+       WHY US
+    ============================ */
+    #why {
+      background: var(--blush);
+    }
+
+    .why-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .why-header .section-title { color: var(--text-dark); }
+
+    .why-strips {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .why-strip {
+      display: flex;
+      align-items: flex-start;
+      gap: 2.5rem;
+      padding: 2.2rem 0;
+      border-bottom: 1px solid rgba(201, 149, 122, 0.18);
+      position: relative;
+    }
+
+    .why-strip:first-child { border-top: 1px solid rgba(201, 149, 122, 0.18); }
+
+    .why-strip::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: var(--rose-gold);
+    }
+
+    .why-num {
+      font-family: 'Bodoni Moda', serif;
+      font-weight: 900;
+      font-size: 4rem;
+      color: rgba(201, 149, 122, 0.12);
+      line-height: 1;
+      min-width: 80px;
+      text-align: right;
+      flex-shrink: 0;
+      padding-left: 1.5rem;
+    }
+
+    .why-content { flex: 1; }
+
+    .why-title {
+      font-family: 'Bodoni Moda', serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--text-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .why-desc {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ============================
+       REVIEWS
+    ============================ */
+    #reviews {
+      background: var(--warm-white);
+    }
+
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .rating-summary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .rating-number {
+      font-family: 'Bodoni Moda', serif;
+      font-weight: 900;
+      font-size: 3.6rem;
+      line-height: 1;
+      background: linear-gradient(90deg, #d4a843, #f5e6c8, #c9957a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .rating-info { text-align: left; }
+
+    .rating-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 0.3rem;
+    }
+
+    .rating-stars svg { width: 16px; height: 16px; }
+
+    .rating-count {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1060px;
+      margin: 0 auto 3rem;
+      align-items: start;
+    }
+
+    .review-card {
+      background: var(--blush);
+      border-radius: 6px;
+      border-top: 2px solid var(--rose-gold);
+      padding: 2rem 1.8rem;
+      position: relative;
+    }
+
+    .review-card:nth-child(2) { margin-top: 1.5rem; }
+    .review-card:nth-child(3) { margin-top: 0.8rem; }
+
+    .review-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 1rem;
+    }
+
+    .review-stars svg { width: 14px; height: 14px; }
+
+    .review-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+      line-height: 1.65;
+      margin-bottom: 1.2rem;
+    }
+
+    .review-author {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+    }
+
+    .reviews-cta {
+      text-align: center;
+    }
+
+    .reviews-cta a {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      border-bottom: 1px solid rgba(201, 149, 122, 0.4);
+      padding-bottom: 2px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+
+    .reviews-cta a:hover { color: var(--text-dark); border-color: var(--text-dark); }
+
+    /* ============================
+       LOCATION
+    ============================ */
+    #location {
+      background: var(--noir);
+      padding: 7rem 2.5rem;
+    }
+
+    .location-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      max-width: 1060px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .location-address-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .loc-line-large {
+      font-family: 'Bodoni Moda', serif;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      color: var(--champagne);
+      line-height: 1.1;
+    }
+
+    .loc-divider {
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--rose-gold);
+      margin: 1rem 0;
+    }
+
+    .loc-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.9rem;
+      color: rgba(245, 230, 200, 0.65);
+      margin-bottom: 0.3rem;
+      transition: color 0.3s;
+    }
+
+    .loc-detail a { color: inherit; }
+    .loc-detail:hover { color: var(--champagne); }
+    .loc-detail svg { flex-shrink: 0; }
+
+    .loc-social {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 1.4rem;
+    }
+
+    .loc-social a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      color: rgba(245, 230, 200, 0.5);
+      transition: color 0.3s;
+    }
+
+    .loc-social a:hover { color: var(--champagne); }
+
+    /* CSS art map */
+    .map-art {
+      position: relative;
+      height: 360px;
+      background: #0a0808;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 168, 67, 0.12);
+    }
+
+    .map-grid-line {
+      position: absolute;
+      background: rgba(212, 168, 67, 0.08);
+    }
+
+    /* George Street — horizontal main */
+    .map-george { top: 48%; left: 0; right: 0; height: 1px; background: rgba(212, 168, 67, 0.35); }
+    /* Perpendicular streets */
+    .map-s1 { top: 0; bottom: 0; left: 22%; width: 1px; }
+    .map-s2 { top: 0; bottom: 0; left: 40%; width: 1px; }
+    .map-s3 { top: 0; bottom: 0; left: 62%; width: 1px; }
+    .map-s4 { top: 0; bottom: 0; left: 80%; width: 1px; }
+    .map-h2 { top: 28%; left: 0; right: 0; height: 1px; }
+    .map-h3 { top: 68%; left: 0; right: 0; height: 1px; }
+
+    .map-street-label {
+      position: absolute;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(212, 168, 67, 0.4);
+    }
+
+    .map-label-george { top: 50%; left: 5%; transform: translateY(4px); }
+
+    .map-pin-group {
+      position: absolute;
+      top: calc(48% - 36px);
+      left: calc(40% - 8px);
+    }
+
+    .map-pin {
+      width: 16px;
+      height: 16px;
+    }
+
+    .map-pulse {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px; height: 40px;
+      border: 1px solid var(--rose-gold);
+      border-radius: 50%;
+      animation: map-pulse-anim 2s ease-out infinite;
+      opacity: 0;
+    }
+
+    .map-pulse:nth-child(2) { animation-delay: 0.7s; }
+
+    @keyframes map-pulse-anim {
+      0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0.7; }
+      100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+    }
+
+    .map-label-salon {
+      position: absolute;
+      top: calc(48% - 60px);
+      left: calc(40% - 50px);
+      width: 116px;
+      background: rgba(13, 11, 11, 0.85);
+      border: 1px solid rgba(201, 149, 122, 0.35);
+      border-radius: 4px;
+      padding: 0.35rem 0.6rem;
+      text-align: center;
+    }
+
+    .map-label-salon span {
+      display: block;
+      font-family: 'Bodoni Moda', serif;
+      font-size: 0.65rem;
+      color: var(--champagne);
+      letter-spacing: 0.06em;
+    }
+
+    .map-label-salon small {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.55rem;
+      color: var(--rose-gold);
+      letter-spacing: 0.08em;
+    }
+
+    /* ============================
+       CTA BANNER
+    ============================ */
+    #cta-banner {
+      background: linear-gradient(135deg, var(--champagne) 0%, var(--blush) 40%, #e8c8b8 70%, var(--champagne) 100%);
+      padding: 7rem 2.5rem;
+      text-align: center;
+    }
+
+    .cta-banner-heading {
+      font-family: 'Bodoni Moda', serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      color: var(--noir);
+      margin-bottom: 0.8rem;
+    }
+
+    .cta-banner-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: rgba(26, 22, 22, 0.6);
+      margin-bottom: 2.5rem;
+    }
+
+    .cta-banner-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-noir {
+      font-family: 'Jost', sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--noir);
+      color: var(--champagne);
+      border: none;
+      border-radius: 50px;
+      padding: 0.9rem 2.2rem;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .btn-noir:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(13, 11, 11, 0.3);
+    }
+
+    .btn-rose-outline {
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--rose-gold);
+      border: 1.5px solid var(--rose-gold);
+      border-radius: 50px;
+      padding: 0.9rem 2.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .btn-rose-outline:hover {
+      background: var(--rose-gold);
+      color: var(--warm-white);
+    }
+
+    /* ============================
+       FOOTER
+    ============================ */
+    #footer {
+      background: var(--noir);
+      padding: 4.5rem 2.5rem 2rem;
+      border-top: 1px solid var(--rose-gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 4rem;
+      max-width: 1060px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .footer-brand-name {
+      font-family: 'Bodoni Moda', serif;
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: var(--champagne);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.2rem;
+    }
+
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--rose-gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-address {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      color: rgba(245, 230, 200, 0.4);
+      line-height: 1.7;
+    }
+
+    .footer-col-title {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .footer-links a {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.82rem;
+      color: rgba(245, 230, 200, 0.5);
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--champagne); }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.82rem;
+      color: rgba(245, 230, 200, 0.5);
+      margin-bottom: 0.5rem;
+      transition: color 0.3s;
+    }
+
+    .footer-contact-item a { color: inherit; }
+    .footer-contact-item:hover { color: var(--champagne); }
+
+    .footer-bottom {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding-top: 1.8rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      text-align: center;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      color: rgba(245, 230, 200, 0.25);
+      letter-spacing: 0.06em;
+    }
+
+    /* ============================
+       RESPONSIVE
+    ============================ */
+    @media (max-width: 900px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .service-card:nth-child(1) { grid-column: 1 / 3; }
+      .service-card:nth-child(2) { grid-column: span 1; grid-row: auto; }
+      .service-card:nth-child(2) .card-art { min-height: 200px; }
+
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: 180px 160px 180px;
+      }
+      .gallery-cell:nth-child(1) { grid-column: 1 / 3; grid-row: 1; }
+      .gallery-cell:nth-child(2) { grid-column: 3; grid-row: 1; }
+      .gallery-cell:nth-child(3) { grid-column: 1; grid-row: 2 / 4; }
+      .gallery-cell:nth-child(4) { grid-column: 2; grid-row: 2; }
+      .gallery-cell:nth-child(5) { grid-column: 3; grid-row: 2; }
+      .gallery-cell:nth-child(6) { grid-column: 2 / 4; grid-row: 3; }
+      .gallery-cell:nth-child(7),
+      .gallery-cell:nth-child(8) { display: none; }
+
+      .booking-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .booking-divider { display: none; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .review-card:nth-child(2),
+      .review-card:nth-child(3) { margin-top: 0; }
+      .location-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 5rem 1.5rem; }
+      #nav { padding: 1rem 1.5rem; }
+      #nav.scrolled { padding: 0.8rem 1.5rem; }
+      .nav-links, .nav-actions { display: none; }
+      .hamburger { display: flex; }
+
+      .hero-title { font-size: clamp(2.6rem, 11vw, 5rem); }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .service-card:nth-child(1) { grid-column: 1; }
+      .service-card:nth-child(2) { grid-column: 1; }
+      .service-card:nth-child(2) .card-art { min-height: 180px; }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 160px 140px 160px 140px;
+      }
+      .gallery-cell:nth-child(1) { grid-column: 1 / 3; grid-row: 1; }
+      .gallery-cell:nth-child(2) { grid-column: 1; grid-row: 2; }
+      .gallery-cell:nth-child(3) { grid-column: 2; grid-row: 2; }
+      .gallery-cell:nth-child(4) { grid-column: 1; grid-row: 3; }
+      .gallery-cell:nth-child(5) { grid-column: 2; grid-row: 3; }
+      .gallery-cell:nth-child(6) { grid-column: 1 / 3; grid-row: 4; }
+      .gallery-cell:nth-child(7),
+      .gallery-cell:nth-child(8) { display: none; }
+
+      .booking-inner { gap: 2.5rem; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+      .cta-banner-heading { font-size: clamp(1.7rem, 7vw, 2.8rem); }
+    }
+
+    @media (max-width: 480px) {
+      section { padding: 4rem 1.2rem; }
+      .hero-services { font-size: 0.68rem; letter-spacing: 0.1em; }
+      .hero-trust { gap: 0.6rem; }
+      .trust-chip { font-size: 0.65rem; padding: 0.35rem 0.75rem; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; grid-template-rows: repeat(6, 160px); }
+      .gallery-cell { grid-column: 1 !important; grid-row: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================
+       NAVIGATION
+  ============================ -->
+  <nav id="nav" role="navigation" aria-label="Main navigation">
+    <a href="#hero" class="nav-brand" aria-label="Hollywood Nails & Spa Aberdeen — home">
+      <span class="nav-brand-main">HOLLYWOOD</span>
+      <span class="nav-brand-sub">Nails &amp; Spa · Aberdeen</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#booking">Booking</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#location">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <span class="chip-walkin">Walk-Ins Welcome</span>
+      <a href="#booking" class="btn-book-nav">Book Now</a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Nav Overlay -->
+  <div id="mobile-nav" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <ul class="mobile-nav-links">
+      <li><a href="#services" class="mobile-link">Services</a></li>
+      <li><a href="#gallery" class="mobile-link">Gallery</a></li>
+      <li><a href="#booking" class="mobile-link">Booking</a></li>
+      <li><a href="#reviews" class="mobile-link">Reviews</a></li>
+      <li><a href="#location" class="mobile-link">Contact</a></li>
+    </ul>
+    <a href="tel:07311858888" class="mobile-nav-phone">07311 858888</a>
+  </div>
+
+  <!-- ============================
+       HERO
+  ============================ -->
+  <section id="hero" aria-label="Hero">
+    <div class="hero-spotlight" aria-hidden="true"></div>
+
+    <!-- Sparkles -->
+    <span class="sparkle" aria-hidden="true">✦</span>
+    <span class="sparkle" aria-hidden="true">✧</span>
+    <span class="sparkle" aria-hidden="true">✦</span>
+    <span class="sparkle" aria-hidden="true">✧</span>
+    <span class="sparkle" aria-hidden="true">✦</span>
+    <span class="sparkle" aria-hidden="true">✧</span>
+
+    <div class="hero-content">
+      <span class="section-rule" aria-hidden="true"></span>
+      <p class="hero-label">Aberdeen's Premier Nail Destination</p>
+
+      <h1 class="hero-title">
+        <span>Hollywood</span>
+        <span class="title-spa">Nails &amp; Spa</span>
+      </h1>
+
+      <p class="hero-services">Acrylic · Gel · Ombre · Manicure · Pedicure · Nail Art</p>
+
+      <div class="hero-ctas">
+        <a href="#booking" class="btn-primary">Book an Appointment</a>
+        <a href="#gallery" class="btn-outline">View Our Work</a>
+      </div>
+
+      <div class="hero-trust" role="list" aria-label="Trust highlights">
+        <span class="trust-chip" role="listitem">⭐ 90% Recommended</span>
+        <span class="trust-chip highlight" role="listitem">💅 Walk-Ins Welcome</span>
+        <span class="trust-chip" role="listitem">📍 205 George Street, Aberdeen</span>
+      </div>
+    </div>
+
+    <div class="scroll-indicator" aria-hidden="true">
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ============================
+       SERVICES
+  ============================ -->
+  <section id="services" aria-labelledby="services-heading">
+    <div class="services-header reveal">
+      <span class="section-rule" aria-hidden="true"></span>
+      <p class="section-eyebrow">What We Offer</p>
+      <h2 id="services-heading" class="section-title">Our Services</h2>
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:var(--text-muted);margin-top:0.5rem;">Every visit is a moment for you</p>
+    </div>
+
+    <div class="services-grid" role="list">
+
+      <!-- Card 1: Acrylic -->
+      <article class="service-card reveal" role="listitem">
+        <div class="card-art art-acrylic" role="img" aria-label="Acrylic nails decorative gradient"></div>
+        <div class="card-body">
+          <h3 class="card-name">Acrylic Nails</h3>
+          <p class="card-desc">Length, shape, and finish customised to you. Extensions or overlays — from natural to dramatic, we craft the perfect set.</p>
+          <div class="card-footer">
+            <span class="card-price">From £25</span>
+            <a href="#booking" class="card-link">Book →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Gel -->
+      <article class="service-card reveal" role="listitem">
+        <div class="card-art art-gel" role="img" aria-label="Gel nails decorative gradient"></div>
+        <div class="card-body">
+          <h3 class="card-name">Gel Nails</h3>
+          <p class="card-desc">Long-lasting gel colour with a mirror finish. No chipping, no waiting — just flawless nails that keep their shine.</p>
+          <div class="card-footer">
+            <span class="card-price">From £22</span>
+            <a href="#booking" class="card-link">Book →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Ombre -->
+      <article class="service-card reveal" role="listitem">
+        <div class="card-art art-ombre" role="img" aria-label="Ombre nails decorative gradient"></div>
+        <div class="card-body">
+          <h3 class="card-name">Ombre / Baby Boomer</h3>
+          <p class="card-desc">Seamless colour fade from tip to base. Custom colour combinations available — from classic white tip to bold sunset blends.</p>
+          <div class="card-footer">
+            <span class="card-price">From £28</span>
+            <a href="#booking" class="card-link">Book →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4: Nail Art -->
+      <article class="service-card reveal" role="listitem">
+        <div class="card-art art-nailart" role="img" aria-label="Nail art decorative gradient"></div>
+        <div class="card-body">
+          <h3 class="card-name">Nail Art</h3>
+          <p class="card-desc">From florals to chrome to hand-painted designs — our technicians create bespoke art tailored to your style.</p>
+          <div class="card-footer">
+            <span class="card-price">From £5</span>
+            <a href="#booking" class="card-link">Book →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5: Manicure -->
+      <article class="service-card reveal" role="listitem">
+        <div class="card-art art-manicure" role="img" aria-label="Manicure decorative gradient"></div>
+        <div class="card-body">
+          <h3 class="card-name">Manicure</h3>
+          <p class="card-desc">Classic or luxury manicure. Shaping, cuticle care, and polish included — leaving your hands looking effortlessly refined.</p>
+          <div class="card-footer">
+            <span class="card-price">From £15</span>
+            <a href="#booking" class="card-link">Book →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 6: Pedicure -->
+      <article class="service-card reveal" role="listitem">
+        <div class="card-art art-pedicure" role="img" aria-label="Pedicure decorative gradient"></div>
+        <div class="card-body">
+          <h3 class="card-name">Pedicure</h3>
+          <p class="card-desc">Relaxing foot soak, exfoliation, nail care, and polish. A proper treat — because your feet deserve the same attention.</p>
+          <div class="card-footer">
+            <span class="card-price">From £20</span>
+            <a href="#booking" class="card-link">Book →</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============================
+       GALLERY
+  ============================ -->
+  <section id="gallery" aria-labelledby="gallery-heading">
+    <div class="gallery-header reveal">
+      <span class="section-rule" aria-hidden="true"></span>
+      <p class="section-eyebrow">Inspiration</p>
+      <h2 id="gallery-heading" class="section-title gold-text">The Work</h2>
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:rgba(245,230,200,0.55);margin-top:0.5rem;">Real nails, real clients, real artistry</p>
+    </div>
+
+    <div class="gallery-grid reveal" role="list" aria-label="Nail style gallery">
+
+      <div class="gallery-cell g-sage" role="listitem">
+        <div class="gallery-overlay">
+          <p class="gallery-style-name">Sage Green Gel</p>
+          <span class="gallery-walkin-badge">Walk-In Available</span>
+        </div>
+      </div>
+
+      <div class="gallery-cell g-chrome" role="listitem">
+        <div class="gallery-overlay">
+          <p class="gallery-style-name">Chrome Mirror</p>
+          <span class="gallery-walkin-badge">Walk-In Available</span>
+        </div>
+      </div>
+
+      <div class="gallery-cell g-boomer" role="listitem">
+        <div class="gallery-overlay">
+          <p class="gallery-style-name">Baby Boomer Acrylic</p>
+          <span class="gallery-walkin-badge">Walk-In Available</span>
+        </div>
+      </div>
+
+      <div class="gallery-cell g-plum" role="listitem">
+        <div class="gallery-overlay">
+          <p class="gallery-style-name">Plum Gel Art</p>
+          <span class="gallery-walkin-badge">Walk-In Available</span>
+        </div>
+      </div>
+
+      <div class="gallery-cell g-gold" role="listitem">
+        <div class="gallery-overlay">
+          <p class="gallery-style-name">Gold Foil Design</p>
+          <span class="gallery-walkin-badge">Walk-In Available</span>
+        </div>
+      </div>
+
+      <div class="gallery-cell g-marble" role="listitem">
+        <div class="gallery-overlay">
+          <p class="gallery-style-name">Marble Acrylic</p>
+          <span class="gallery-walkin-badge">Walk-In Available</span>
+        </div>
+      </div>
+
+      <div class="gallery-cell g-ocean" role="listitem">
+        <div class="gallery-overlay">
+          <p class="gallery-style-name">Ocean Ombre</p>
+          <span class="gallery-walkin-badge">Walk-In Available</span>
+        </div>
+      </div>
+
+      <div class="gallery-cell g-rosegold-shimmer" role="listitem">
+        <div class="gallery-overlay">
+          <p class="gallery-style-name">Rose Gold Gel</p>
+          <span class="gallery-walkin-badge">Walk-In Available</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="gallery-cta reveal">
+      <a href="https://www.facebook.com/hollywoodnailsaberdeenuk" target="_blank" rel="noopener noreferrer" aria-label="Follow Hollywood Nails on Facebook">
+        Follow us on Facebook for daily nail inspiration →
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================
+       BOOKING / WALK-INS
+  ============================ -->
+  <section id="booking" aria-labelledby="booking-heading">
+    <div class="booking-inner">
+      <div class="booking-divider" aria-hidden="true"></div>
+
+      <!-- Left: Walk-Ins -->
+      <div class="reveal">
+        <span class="section-rule" style="margin:0 0 1.5rem 0;" aria-hidden="true"></span>
+        <h2 class="booking-walkin-heading">Walk-Ins<br>Welcome</h2>
+        <p class="booking-subtext">No appointment needed. Just come in.</p>
+
+        <table class="hours-grid" aria-label="Opening hours">
+          <tbody>
+            <tr><td>Monday – Friday</td><td>9am – 7pm</td></tr>
+            <tr><td>Saturday</td><td>9am – 7pm</td></tr>
+            <tr><td>Sunday</td><td>Closed</td></tr>
+          </tbody>
+        </table>
+
+        <p class="booking-address">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display:inline;vertical-align:middle;margin-right:5px;">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="currentColor" opacity="0.6"/>
+          </svg>
+          205 George Street, Aberdeen, United Kingdom
+        </p>
+        <a href="https://maps.google.com/?q=205+George+Street+Aberdeen" target="_blank" rel="noopener noreferrer" class="link-directions" aria-label="Get directions to Hollywood Nails on Google Maps">
+          Get Directions →
+        </a>
+      </div>
+
+      <!-- Right: Booking Form -->
+      <div class="reveal">
+        <h2 id="booking-heading" class="booking-reserve-heading">Reserve Your Slot</h2>
+
+        <form class="booking-form" action="mailto:Hollywoodnails205@gmail.com" method="get" enctype="text/plain" aria-label="Booking enquiry form">
+          <div class="form-field">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="First & last name" autocomplete="name" required />
+          </div>
+          <div class="form-field">
+            <label for="phone">Phone / WhatsApp</label>
+            <input type="tel" id="phone" name="phone" placeholder="07xxx xxxxxx" autocomplete="tel" required />
+          </div>
+          <div class="form-field">
+            <label for="service">Service</label>
+            <select id="service" name="service" required>
+              <option value="" disabled selected>Select a service</option>
+              <option value="acrylic">Acrylic Nails</option>
+              <option value="gel">Gel Nails</option>
+              <option value="ombre">Ombre / Baby Boomer</option>
+              <option value="manicure">Manicure</option>
+              <option value="pedicure">Pedicure</option>
+              <option value="nail-art">Nail Art</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="datetime">Preferred Day &amp; Time</label>
+            <input type="text" id="datetime" name="preferred" placeholder="e.g. Tuesday afternoon" />
+          </div>
+          <button type="submit" class="btn-send">Send Enquiry</button>
+        </form>
+
+        <div class="whatsapp-shortcut">
+          <a href="https://wa.me/447311858888" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hollywood Nails on 07311 858888" class="whatsapp-icon">
+            <svg class="whatsapp-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="#4ade80"/>
+              <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.657 1.438 5.168L2 22l4.998-1.396A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.952 7.952 0 01-4.076-1.12l-.292-.174-3.029.847.846-2.958-.19-.305A7.963 7.963 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z" fill="#4ade80" opacity="0.7"/>
+            </svg>
+          </a>
+          <a href="https://wa.me/447311858888" target="_blank" rel="noopener noreferrer">
+            Or WhatsApp us directly: <strong>07311 858888</strong>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================
+       WHY HOLLYWOOD NAILS
+  ============================ -->
+  <section id="why" aria-labelledby="why-heading">
+    <div class="why-header reveal">
+      <span class="section-rule" aria-hidden="true"></span>
+      <p class="section-eyebrow">Our Promise</p>
+      <h2 id="why-heading" class="section-title">Why Our Clients Keep Coming Back</h2>
+    </div>
+
+    <div class="why-strips">
+      <div class="why-strip reveal">
+        <div class="why-num" aria-hidden="true">01</div>
+        <div class="why-content">
+          <h3 class="why-title">Expert Technicians</h3>
+          <p class="why-desc">Trained in the latest techniques and trends. Consistent quality, every single time — whether it's your first visit or your fiftieth.</p>
+        </div>
+      </div>
+      <div class="why-strip reveal">
+        <div class="why-num" aria-hidden="true">02</div>
+        <div class="why-content">
+          <h3 class="why-title">Premium Products</h3>
+          <p class="why-desc">We use professional-grade gels, acrylics, and finishes that last. No shortcuts — just results you can rely on.</p>
+        </div>
+      </div>
+      <div class="why-strip reveal">
+        <div class="why-num" aria-hidden="true">03</div>
+        <div class="why-content">
+          <h3 class="why-title">Affordable Pricing</h3>
+          <p class="why-desc">Luxury results without the luxury price tag. Beautiful nails should be accessible — and at Hollywood Nails, they are.</p>
+        </div>
+      </div>
+      <div class="why-strip reveal">
+        <div class="why-num" aria-hidden="true">04</div>
+        <div class="why-content">
+          <h3 class="why-title">Walk-Ins Welcome</h3>
+          <p class="why-desc">No appointment? No problem. Come as you are, when it suits you. We'll make time for you on George Street.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       REVIEWS
+  ============================ -->
+  <section id="reviews" aria-labelledby="reviews-heading">
+    <div class="reviews-header reveal">
+      <span class="section-rule" aria-hidden="true"></span>
+      <p class="section-eyebrow">Client Voices</p>
+      <h2 id="reviews-heading" class="section-title">What Aberdeen Says</h2>
+    </div>
+
+    <div class="rating-summary reveal" aria-label="Overall rating: 4.5 stars, 90% recommended, 72 reviews on Facebook">
+      <span class="rating-number" aria-hidden="true">4.5★</span>
+      <div class="rating-info">
+        <div class="rating-stars" aria-hidden="true">
+          <!-- 4.5 stars -->
+          <svg viewBox="0 0 24 24" fill="#d4a843"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#d4a843"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#d4a843"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#d4a843"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d4a843" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77V2z" fill="#d4a843"/></svg>
+        </div>
+        <p class="rating-count">90% Recommend · 72 Reviews on Facebook</p>
+      </div>
+    </div>
+
+    <div class="reviews-grid" role="list">
+      <article class="review-card reveal" role="listitem" aria-label="Review by Kerry M.">
+        <div class="review-stars" aria-label="5 stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="#d4a843"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#d4a843"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#d4a843"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#d4a843"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#d4a843"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <blockquote class="review-quote">
+          "Absolutely love my nails every time I come here. The girls are so talented and the salon is gorgeous inside. Won't go anywhere else!"
+        </blockquote>
+        <cite class="review-author">Kerry M., Aberdeen</cite>
+      </article>
+
+      <article class="review-card reveal" role="listitem" aria-label="Review by Steph R.">
+        <div class="review-stars" aria-label="5 stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="#d4a843"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#d4a843"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#d4a843"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#d4a843"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#d4a843"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <blockquote class="review-quote">
+          "Had an ombre set done and it's perfect. Exactly what I wanted. Really reasonable prices too. Will definitely be back!"
+        </blockquote>
+        <cite class="review-author">Steph R., Aberdeen</cite>
+      </article>
+
+      <article class="review-card reveal" role="listitem" aria-label="Review by Jade T.">
+        <div class="review-stars" aria-label="5 stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="#d4a843"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#d4a843"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#d4a843"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#d4a843"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#d4a843"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <blockquote class="review-quote">
+          "Walk-in on a Saturday and they saw me straight away. Beautiful gel manicure, super friendly staff. Highly recommend!"
+        </blockquote>
+        <cite class="review-author">Jade T., Aberdeen</cite>
+      </article>
+    </div>
+
+    <div class="reviews-cta reveal">
+      <a href="https://www.facebook.com/hollywoodnailsaberdeenuk" target="_blank" rel="noopener noreferrer" aria-label="Read all reviews on Facebook">
+        Read All Reviews on Facebook →
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================
+       LOCATION
+  ============================ -->
+  <section id="location" aria-labelledby="location-heading">
+    <div class="location-inner">
+      <div class="location-address-block reveal">
+        <span class="section-rule" style="margin:0 0 1.2rem 0;" aria-hidden="true"></span>
+        <p class="section-eyebrow" style="color:rgba(245,230,200,0.5);margin-bottom:1rem;">Find Us</p>
+        <h2 id="location-heading" class="loc-line-large">205 George Street</h2>
+        <p class="loc-line-large" style="font-size:clamp(1.4rem,3vw,2.2rem);font-weight:400;color:var(--rose-gold);">Aberdeen</p>
+
+        <span class="loc-divider" aria-hidden="true"></span>
+
+        <div class="loc-detail">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="currentColor" opacity="0.7"/>
+          </svg>
+          <a href="tel:07311858888">07311 858888</a>
+        </div>
+
+        <div class="loc-detail">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="currentColor" opacity="0.7"/>
+          </svg>
+          <a href="mailto:Hollywoodnails205@gmail.com">Hollywoodnails205@gmail.com</a>
+        </div>
+
+        <div class="loc-detail">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="#4ade80" opacity="0.8"/>
+            <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.657 1.438 5.168L2 22l4.998-1.396A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.952 7.952 0 01-4.076-1.12l-.292-.174-3.029.847.846-2.958-.19-.305A7.963 7.963 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z" fill="#4ade80" opacity="0.6"/>
+          </svg>
+          <a href="https://wa.me/447311858888" target="_blank" rel="noopener noreferrer">WhatsApp: 07311 858888</a>
+        </div>
+
+        <div class="loc-social">
+          <a href="https://www.facebook.com/hollywoodnailsaberdeenuk" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Facebook · 3.4K Followers
+          </a>
+        </div>
+      </div>
+
+      <!-- CSS Art Map -->
+      <div class="map-art reveal" role="img" aria-label="Decorative map showing Hollywood Nails location on George Street, Aberdeen">
+        <!-- Street grid -->
+        <div class="map-grid-line map-george"></div>
+        <div class="map-grid-line map-s1"></div>
+        <div class="map-grid-line map-s2"></div>
+        <div class="map-grid-line map-s3"></div>
+        <div class="map-grid-line map-s4"></div>
+        <div class="map-grid-line map-h2"></div>
+        <div class="map-grid-line map-h3"></div>
+
+        <span class="map-street-label map-label-george">George Street</span>
+
+        <!-- Salon label callout -->
+        <div class="map-label-salon">
+          <span>Hollywood Nails</span>
+          <small>205 George Street</small>
+        </div>
+
+        <!-- Pin with pulse -->
+        <div class="map-pin-group">
+          <div class="map-pulse"></div>
+          <div class="map-pulse"></div>
+          <svg class="map-pin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="var(--rose-gold)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       CTA BANNER
+  ============================ -->
+  <section id="cta-banner" aria-label="Call to action">
+    <div class="reveal">
+      <h2 class="cta-banner-heading">Ready for Your Hollywood Moment?</h2>
+      <p class="cta-banner-sub">Walk in or book ahead — we'd love to see you.</p>
+      <div class="cta-banner-btns">
+        <a href="#booking" class="btn-noir">Book Now</a>
+        <a href="https://wa.me/447311858888" target="_blank" rel="noopener noreferrer" class="btn-rose-outline" aria-label="WhatsApp Hollywood Nails">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="currentColor"/>
+            <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.657 1.438 5.168L2 22l4.998-1.396A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.952 7.952 0 01-4.076-1.12l-.292-.174-3.029.847.846-2.958-.19-.305A7.963 7.963 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z" fill="currentColor" opacity="0.7"/>
+          </svg>
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       FOOTER
+  ============================ -->
+  <footer id="footer" role="contentinfo">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand-name">Hollywood Nails &amp; Spa</p>
+        <p class="footer-tagline">Professional Nail Care · Aberdeen</p>
+        <p class="footer-address">
+          205 George Street<br>
+          Aberdeen, United Kingdom<br>
+          AB25 1HZ
+        </p>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Quick Links</p>
+        <ul class="footer-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#booking">Book an Appointment</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#location">Contact &amp; Find Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Contact</p>
+        <div class="footer-contact-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" opacity="0.6">
+            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+          </svg>
+          <a href="tel:07311858888">07311 858888</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" opacity="0.6">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+          <a href="mailto:Hollywoodnails205@gmail.com">Email Us</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+          </svg>
+          <a href="https://www.facebook.com/hollywoodnailsaberdeenuk" target="_blank" rel="noopener noreferrer">Facebook</a>
+        </div>
+        <p style="font-family:'Jost',sans-serif;font-size:0.72rem;color:rgba(245,230,200,0.3);margin-top:1rem;line-height:1.7;">
+          Mon – Sat: 9am – 7pm<br>Sunday: Closed
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Hollywood Nails &amp; Spa Aberdeen · Professional Nail Care</p>
+    </div>
+  </footer>
+
+  <!-- ============================
+       JAVASCRIPT
+  ============================ -->
+  <script>
+    // Nav scroll behaviour
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Hamburger / mobile nav
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    mobileLinks.forEach(link => link.addEventListener('click', closeMobileNav));
+
+    // Close on Escape
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+
+    // Intersection Observer for scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // Staggered reveal for service cards
+    document.querySelectorAll('.service-card').forEach((card, i) => {
+      card.style.transitionDelay = `${i * 0.07}s`;
+    });
+
+    // Staggered reveal for why strips
+    document.querySelectorAll('.why-strip').forEach((strip, i) => {
+      strip.style.transitionDelay = `${i * 0.09}s`;
+    });
+  </script>
+
+</body>
+</html>
